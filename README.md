@@ -1,4 +1,4 @@
-# Điều khiển Robot Bánh Xích bằng Tay Cầm PS2 (Jetson Nano + 2x Arduino Nano I2C)
+<img width="1536" height="2048" alt="image" src="https://github.com/user-attachments/assets/9ca0c820-6389-4371-a054-940238c78084" /># Điều khiển Robot Bánh Xích bằng Tay Cầm PS2 (Jetson Nano + 2x Arduino Nano I2C)
 
 Bộ thư mục này kết hợp:
 1. `ps2_driver/`: ROS1 Melodic driver đọc tay cầm PS2, publish `/joy` và `/ps2/status`.
@@ -7,7 +7,12 @@ Bộ thư mục này kết hợp:
 
 ---
 
-## 1. Nạp firmware cho 2 Arduino Nano (làm trên máy tính hoặc Jetson)
+## 1. Tải firmware và nạp cho 2 Arduino Nano (làm trên máy tính hoặc Jetson)
+
+Clone repo firmware từ GitHub:
+```bash
+git clone https://github.com/DanHuyhcmus-embedded/tracked_robot_i2c.git
+```
 
 Mở Arduino IDE và nạp:
 - `tracked_robot_i2c/slave_left/slave_left.ino` -> **Arduino bên trái** (địa chỉ I2C `0x08`).
@@ -15,27 +20,22 @@ Mở Arduino IDE và nạp:
 
 ---
 
-## 2. Chép thư mục qua Jetson Nano bằng USB
+## 2. Tải code ROS từ GitHub về Jetson Nano
 
-Sau khi cắm USB chứa thư mục `ket_hop_ps2` vào Jetson Nano (giả sử USB mount ở `/media/$USER/<TEN_USB>`), mở terminal trên Jetson Nano và chạy:
+Mở terminal trên Jetson Nano và chạy các lệnh sau để tạo `catkin_ws` và clone 2 ROS package:
 
 ```bash
-# 1. Tạo catkin workspace (nếu chưa có)
+# 1. Tạo catkin workspace
 mkdir -p ~/catkin_ws/src
+cd ~/catkin_ws/src
 
-# 2. Copy 2 ROS package vào ~/catkin_ws/src
-cp -r /media/$USER/*/ket_hop_ps2/ps2_driver ~/catkin_ws/src/
-cp -r /media/$USER/*/ket_hop_ps2/tracked_robot_teleop ~/catkin_ws/src/
-
-# (Hoặc nếu bạn copy cả thư mục ket_hop_ps2 vào ~/)
-# ln -s ~/ket_hop_ps2/ps2_driver ~/catkin_ws/src/ps2_driver
-# ln -s ~/ket_hop_ps2/tracked_robot_teleop ~/catkin_ws/src/tracked_robot_teleop
+# 2. Clone 2 ROS package từ GitHub
+git clone https://github.com/DanHuyhcmus-embedded/ps2_driver.git
+git clone https://github.com/DanHuyhcmus-embedded/Tracked-robot-teleop.git tracked_robot_teleop
 
 # 3. Cấp quyền thực thi cho script Python
 chmod +x ~/catkin_ws/src/tracked_robot_teleop/scripts/ps2_teleop_i2c.py
 ```
-
----
 
 ## 3. Cài thư viện & phân quyền trên Jetson Nano (chỉ làm 1 lần)
 
