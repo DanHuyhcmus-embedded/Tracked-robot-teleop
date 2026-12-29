@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<package format="2">
+  <name>tracked_robot_teleop</name>
+  <version>1.0.0</version>
+  <description>
+    ROS1 Melodic teleop bridge node that subscribes to /joy and /ps2/status
+    from ps2_driver and sends differential-drive velocity commands over I2C
+    to the left (0x08) and right (0x09) Arduino Nano motor controllers.
+  </description>
+  <maintainer email="danhuy@example.com">danhuy</maintainer>
+  <license>MIT</license>
+
+  <buildtool_depend>catkin</buildtool_depend>
+
+  <depend>rospy</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <exec_depend>ps2_driver</exec_depend>
+</package>

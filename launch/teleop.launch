@@ -1,0 +1,19 @@
+<launch>
+  <arg name="device_path" default="/dev/input/js0" />
+  <arg name="max_vel_ticks_s" default="1500" />
+  <arg name="invert_angular" default="false" />
+
+  <include file="$(find ps2_driver)/launch/ps2_driver.launch">
+    <arg name="device_path" value="$(arg device_path)" />
+  </include>
+
+  <node pkg="tracked_robot_teleop" type="ps2_teleop_i2c.py" name="ps2_teleop_i2c" output="screen">
+    <param name="i2c_bus" value="1" />
+    <param name="addr_left" value="8" />
+    <param name="addr_right" value="9" />
+    <param name="max_vel_ticks_s" value="$(arg max_vel_ticks_s)" />
+    <param name="send_rate_hz" value="25.0" />
+    <param name="joy_timeout_sec" value="0.5" />
+    <param name="invert_angular" value="$(arg invert_angular)" />
+  </node>
+</launch>
