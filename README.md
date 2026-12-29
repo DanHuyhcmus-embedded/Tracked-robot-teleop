@@ -1,4 +1,4 @@
-<img width="1536" height="2048" alt="image" src="https://github.com/user-attachments/assets/9ca0c820-6389-4371-a054-940238c78084" /># Điều khiển Robot Bánh Xích bằng Tay Cầm PS2 (Jetson Nano + 2x Arduino Nano I2C)
+# Điều khiển Robot Bánh Xích bằng Tay Cầm PS2 (Jetson Nano + 2x Arduino Nano I2C)
 
 Bộ thư mục này kết hợp:
 1. `ps2_driver/`: ROS1 Melodic driver đọc tay cầm PS2, publish `/joy` và `/ps2/status`.
