@@ -2,6 +2,10 @@
   <arg name="device_path" default="/dev/input/js0" />
   <arg name="max_vel_ticks_s" default="1500" />
   <arg name="invert_angular" default="false" />
+  <arg name="mpu_enabled" default="true" />
+  <arg name="mpu_addr" default="104" /> <!-- 0x68 = 104 -->
+  <arg name="invert_gyro_z" default="false" />
+  <arg name="default_mode" default="1" /> <!-- 1: Manual, 2: Straight Assist, 3: Angle Control -->
 
   <include file="$(find ps2_driver)/launch/ps2_driver.launch">
     <arg name="device_path" value="$(arg device_path)" />
@@ -12,8 +16,38 @@
     <param name="addr_left" value="8" />
     <param name="addr_right" value="9" />
     <param name="max_vel_ticks_s" value="$(arg max_vel_ticks_s)" />
-    <param name="send_rate_hz" value="25.0" />
+    <param name="send_rate_hz" value="30.0" />
     <param name="joy_timeout_sec" value="0.5" />
     <param name="invert_angular" value="$(arg invert_angular)" />
+
+    <!-- MPU6050 -->
+    <param name="mpu_enabled" value="$(arg mpu_enabled)" />
+    <param name="mpu_addr" value="$(arg mpu_addr)" />
+    <param name="invert_gyro_z" value="$(arg invert_gyro_z)" />
+    <param name="gyro_deadband_dps" value="0.3" />
+    <param name="mpu_calib_samples" value="100" />
+    <param name="default_mode" value="$(arg default_mode)" />
+
+    <!-- Mode 2: Straight Assist -->
+    <param name="straight_kp" value="0.025" />
+    <param name="straight_ki" value="0.0" />
+    <param name="straight_kd" value="0.004" />
+    <param name="straight_max_corr" value="0.35" />
+
+    <!-- Mode 3: Angle Control -->
+    <param name="angle_kp" value="0.018" />
+    <param name="angle_ki" value="0.001" />
+    <param name="angle_kd" value="0.003" />
+    <param name="angle_max_speed" value="0.65" />
+    <param name="angle_min_speed" value="0.22" />
+    <param name="angle_slowdown_deg" value="25.0" />
+    <param name="angle_tolerance_deg" value="3.0" />
+    <param name="angle_timeout_sec" value="12.0" />
+
+    <!-- Optional encoder fusion for Mode 3 (set ticks_per_meter & track_width_m > 0 to enable) -->
+    <param name="use_encoder_fusion" value="true" />
+    <param name="ticks_per_meter" value="0.0" />
+    <param name="track_width_m" value="0.0" />
+    <param name="gyro_fusion_alpha" value="0.85" />
   </node>
 </launch>
